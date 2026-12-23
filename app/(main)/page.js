@@ -83,21 +83,21 @@ const TESTIMONIALS = [
     name: "Jason",
     age: "17",
     role: "Outreach Graduate",
-    image: "/images/jason.jpg"
+    image: "/images/jason.JPG"
   },
   {
     quote: "If you have an important expense coming up, you have to reduce your spending. I didnt know this before, but now I do.",
     name: "Esther & Ifunaya",
     age: "15 and 16",
     role: "Outreach Graduate",
-    image: "/images/esther-ifunaya.jpg"
+    image: "/images/esther-ifunaya.JPG"
   },
   {
     quote: "I learned how valuable money is and how to compare prices before making any purchase. ",
     name: "Abigail",
     age: "16",
     role: "Outreach Graduate",
-    image: "/images/abigail.jpg"
+    image: "/images/abigail.JPG"
   }
 ];
 
