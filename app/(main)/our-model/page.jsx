@@ -11,7 +11,11 @@ const stages = [
 ];
 
 export default function Model() {
-  return <Community photo={photo} alt="The Young Millionaire school outreach in Bwari" label="Our model" title={<>Three Days<br />in class.</>} accent="Three months of mentoring." intro="A workshop starts the conversation. The real test comes when students decide what to do with their next ₦500." action={<Action href="/contact-us?subject=Invite+To+School">Invite us to your school</Action>}>
+  return <Community photo={photo} photoLoading="eager" alt="The Young Millionaire school outreach in Bwari" label="Our model" title={
+    <span className="@container block">
+      <span className="block whitespace-nowrap text-[min(6.93cqi,2.5875rem)] leading-tight">Three days in class.</span>
+    </span>
+  } accent="Three months of mentoring." intro="A workshop starts the conversation. The real test comes when students decide what to do with their next ₦500." action={<Action href="/contact-us?subject=Invite+To+School">Invite us to your school</Action>}>
     <ol className="divide-y divide-stone-200 rounded-[2rem] bg-white px-7 shadow-sm md:px-14">
       {stages.map(([heading, body], i) => <li key={heading} className="grid gap-4 py-9 md:grid-cols-[5rem_1fr_1.5fr] md:items-center">
         <span className="font-heading text-3xl text-amber-700">0{i+1}</span>
