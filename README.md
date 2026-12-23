@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Contact and volunteer notifications
+
+Set RESEND_API_KEY, FORM_FROM_EMAIL (sender on a verified Resend domain) and
+FORM_TO_EMAIL (your monitored inbox) in .env.local and the deployment environment.
+Restart or redeploy after changes. Never use NEXT_PUBLIC_ for these settings.
+Check both forms with a real submission before launch, including Reply-To and spam.
+The server returns 503 without configuration and keeps no database copy.
+Use a trusted proxy that overwrites X-Forwarded-For and enforce a shared traffic
+limit and request size limit on /api/enquiries for multi-instance deployments.
+The built-in per-IP throttle is per process only.
