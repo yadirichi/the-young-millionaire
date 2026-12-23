@@ -20,8 +20,8 @@ export default function Donate() {
       <p className="my-5 max-w-2xl leading-7">Talk to us about monthly giving or sponsoring a school through your organisation. We can agree on the programme, budget and reporting before you give.</p>
       <div className="flex flex-wrap gap-4"><Action href="/contact-us?subject=Monthly+giving">Monthly giving</Action><Action href="/contact-us?subject=Partnership">Partner with us</Action></div>
     </section>
-    <p className="text-center leading-7">Our 2025 plan aimed to reach 10,000 young Nigerians and distribute 1,500 books.<br/>
-      <a className="underline" href="https://drive.google.com/file/d/1gwztZFMEbZmQE9dEBQwoPCf_5nWKTv1O/view?usp=sharing">View the 2025 budget</a> · <Link className="underline" href="/refunds">Donation refunds</Link>
+    <p className="text-center leading-7">See how we plan to use your donations to bring financial education to more young Nigerians in 2027.<br/>
+      <a className="underline" href="https://drive.google.com/file/d/12qxosY56ATJmZO-s0rrw7dl7AsHFBbRa/view?usp=sharing">View the 2027 budget</a> · <Link className="underline" href="/refunds">Refund Policy</Link>
     </p>
   </Community>;
 }

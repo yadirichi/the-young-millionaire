@@ -30,6 +30,8 @@ export async function POST(request) {
   if (ip && rateLimited(ip)) return result(429);
   const { RESEND_API_KEY, FORM_FROM_EMAIL, FORM_TO_EMAIL } = process.env;
   if (!RESEND_API_KEY || !FORM_FROM_EMAIL || !FORM_TO_EMAIL) return result(503);
+  const recipients = [...new Set(FORM_TO_EMAIL.split(",").map(email => email.trim()).filter(Boolean))];
+  if (!recipients.length) return result(503);
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -37,7 +39,7 @@ export async function POST(request) {
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
         from: FORM_FROM_EMAIL,
-        to: [FORM_TO_EMAIL],
+        to: recipients,
         reply_to: data.email.trim(),
         subject: data.kind === "volunteer" ? "TYM volunteer application" : "TYM enquiry — " + data.topic.trim(),
         text: lines.join("\n\n"),

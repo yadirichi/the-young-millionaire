@@ -41,6 +41,12 @@ test("validate enquiries and only acknowledge provider acceptance", async t => {
     assert.equal(calls.at(-1).reply_to, form.email);
     assert.ok(calls.at(-1).text.includes(form.role || form.topic));
   }
+  process.env.FORM_TO_EMAIL = "team@example.org, backup@example.org, team@example.org, ";
+  for (const form of [contact, volunteer]) {
+    assert.equal(await send(form), 204);
+    assert.deepEqual(calls.at(-1).to, ["team@example.org", "backup@example.org"]);
+    assert.equal(calls.at(-1).reply_to, form.email);
+  }
   const headers = { "x-forwarded-for": "192.0.2.1" };
   for (let i=0; i<5; i++) assert.equal(await send(contact, headers), 204);
   assert.equal(await send(contact, headers), 429);

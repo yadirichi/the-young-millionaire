@@ -38,7 +38,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Contact and volunteer notifications
 
 Set RESEND_API_KEY, FORM_FROM_EMAIL (sender on a verified Resend domain) and
-FORM_TO_EMAIL (your monitored inbox) in .env.local and the deployment environment.
+FORM_TO_EMAIL (one or more comma-separated inbox addresses) in .env.local and the deployment environment.
 Restart or redeploy after changes. Never use NEXT_PUBLIC_ for these settings.
 Check both forms with a real submission before launch, including Reply-To and spam.
 The server returns 503 without configuration and keeps no database copy.
